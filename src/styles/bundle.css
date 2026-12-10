@@ -8,6 +8,8 @@
 .ut-btn--ghost{color:var(--tomato-ink);background:transparent;border-color:transparent;box-shadow:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .ut-btn--ghost:hover{box-shadow:none;transform:none;background:var(--tomato-soft)}
 .ut-btn--sm{padding:var(--space-2) var(--space-4);font-size:14px;line-height:18px}
+.ut-btn--icon{padding:var(--space-2);min-width:38px;justify-content:center}
+.ut-btn--icon svg{width:18px;height:18px}
 .ut-btn[disabled],.ut-btn[aria-disabled="true"]{opacity:.5;pointer-events:none;box-shadow:none}
 .ut-btn img{width:30px;height:30px;margin:-6px -2px -6px -8px}
 

@@ -52,6 +52,15 @@ img {
   max-width: 100%;
 }
 
+/* Theme switch: the icon shows the theme you would switch to. */
+.theme-icon--moon,
+[data-theme='light'] .theme-icon--sun {
+  display: none;
+}
+[data-theme='light'] .theme-icon--moon {
+  display: block;
+}
+
 /* Layout */
 .wrap {
   width: 100%;

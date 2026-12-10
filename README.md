@@ -63,7 +63,7 @@ This will set up a shell with all the required dependencies and provide convenie
 
 ## Design System
 
-The brand book, tokens and components live in the Utensils design system. Dark is the default theme; set `data-theme="light"` on `<html>` for the light one. Do not edit `src/styles/tokens.css` by hand: change `design/tokens.json` and run `yarn tokens`. Stickers and logos in `public/stickers` and `public/logos` are loaded with `<img>` and are never inlined or recolored.
+The brand book, tokens and components live in the Utensils design system. Dark is the default theme. The switch in the nav sets `data-theme` on `<html>`; it follows the system setting on a first visit and remembers the choice in `localStorage`. Do not edit `src/styles/tokens.css` by hand: change `design/tokens.json` and run `yarn tokens`. Stickers and logos in `public/stickers` and `public/logos` are loaded with `<img>` and are never inlined or recolored.
 
 Fenced code blocks in markdown render as the design system's Terminal component, and a leading `# Title` in a markdown file is dropped because the layout prints the title from frontmatter.
 
