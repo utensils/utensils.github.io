@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 132 132" role="img" aria-label="Utensils drawer mark"><title>Utensils drawer mark</title>
+<rect x="8" y="8" width="112" height="112" rx="20" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="10" stroke-linejoin="round"></rect>
+<rect x="8" y="8" width="112" height="112" rx="20" fill="#1b1714"></rect>
+<rect x="19" y="19" width="25" height="56" rx="7" fill="#f6ecdb"></rect>
+<rect x="51.5" y="19" width="25" height="56" rx="7" fill="#f6ecdb"></rect>
+<rect x="84" y="19" width="25" height="56" rx="7" fill="#f6ecdb"></rect>
+<rect x="19" y="83" width="90" height="26" rx="7" fill="#f6ecdb"></rect>
+<g transform="translate(31.5 47) rotate(0) scale(0.56) translate(-48 -45)" fill="#1b1714"><ellipse cx="48" cy="25" rx="13" ry="18"></ellipse><rect x="44" y="36" width="8" height="48" rx="4"></rect></g>
+<g transform="translate(64 47) rotate(0) scale(0.56) translate(-48 -45)" fill="#1b1714"><path d="M35 10 a3 3 0 0 1 6 0 v14 h4 v-14 a3 3 0 0 1 6 0 v14 h4 v-14 a3 3 0 0 1 6 0 v22 a10 10 0 0 1 -10 10 h-6 a10 10 0 0 1 -10 -10 z"></path><rect x="44" y="36" width="8" height="48" rx="4"></rect></g>
+<g transform="translate(96.5 47) rotate(0) scale(0.56) translate(-48 -45)" fill="#1b1714"><path d="M54 6 C45 8 41 20 41 34 V44 H54 Z"></path><rect x="43" y="40" width="11" height="44" rx="5.5"></rect></g>
+<g transform="translate(64 96) rotate(90) scale(0.62) translate(-48 -45)" fill="#ff5a47"><path d="M34 12 a3.5 3.5 0 0 1 7 0 v8 h3.5 v-8 a3.5 3.5 0 0 1 7 0 v8 h3.5 v-8 a3.5 3.5 0 0 1 7 0 V28 c0 11 -6 17 -14 17 s-14 -6 -14 -17 z"></path><rect x="43.5" y="38" width="9" height="46" rx="4.5"></rect></g>
+</svg>
