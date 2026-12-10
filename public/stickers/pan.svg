@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 112 112" role="img" aria-label="pan sticker"><title>pan sticker</title>
+<g transform="rotate(0 48 48)">
+<rect x="56" y="24" width="36" height="10" rx="5" transform="rotate(-28 60 34)" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></rect>
+<circle cx="38" cy="54" r="30" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></circle>
+<circle cx="38" cy="54" r="22" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></circle>
+<path d="M26 52 c-2 -9 8 -13 14 -10 c7 -3 13 4 10 10 c4 7 -4 13 -10 10 c-7 4 -16 -2 -14 -10 z" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></path>
+<circle cx="39" cy="53" r="6" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></circle>
+<rect x="56" y="24" width="36" height="10" rx="5" transform="rotate(-28 60 34)" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></rect>
+<rect x="56" y="24" width="36" height="10" rx="5" transform="rotate(-28 60 34)" fill="#ff5a47"></rect>
+<circle cx="38" cy="54" r="30" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></circle>
+<circle cx="38" cy="54" r="30" fill="#3f352d"></circle>
+<circle cx="38" cy="54" r="22" fill="#1b1714"></circle>
+<path d="M26 52 c-2 -9 8 -13 14 -10 c7 -3 13 4 10 10 c4 7 -4 13 -10 10 c-7 4 -16 -2 -14 -10 z" fill="#fffaf0"></path>
+<circle cx="39" cy="53" r="6" fill="#f7bd45"></circle>
+</g>
+</svg>

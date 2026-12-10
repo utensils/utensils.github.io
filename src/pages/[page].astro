@@ -1,0 +1,32 @@
+---
+// Standalone markdown pages from _pages/, such as /mcp-nixos. They use the
+// same reading layout as articles.
+import { existsSync } from 'node:fs';
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ArticleLayout from '../components/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { page: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { title, description, excerpt, ogImage } = page.data;
+const { Content, headings } = await render(page);
+
+// A page may ship its own favicon set in public/images/pages/<slug>/favicon.
+const faviconDir = `/images/pages/${page.id}/favicon`;
+---
+
+<Base
+  title={title}
+  description={description ?? excerpt}
+  image={ogImage}
+  type="article"
+  faviconDir={existsSync(`public${faviconDir}`) ? faviconDir : undefined}
+>
+  <ArticleLayout title={title} excerpt={excerpt} headings={headings}>
+    <Content />
+  </ArticleLayout>
+</Base>

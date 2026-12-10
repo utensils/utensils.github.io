@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 132 132" role="img" aria-label="Utensils spork mark"><title>Utensils spork mark</title>
+<rect x="10" y="10" width="108" height="108" rx="28" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></rect>
+<rect x="10" y="10" width="108" height="108" rx="28" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></rect>
+<rect x="10" y="10" width="108" height="108" rx="28" fill="#f7bd45"></rect>
+<g transform="translate(64 64) rotate(32) scale(1.12) translate(-48 -46)">
+<path d="M34 12 a3.5 3.5 0 0 1 7 0 v8 h3.5 v-8 a3.5 3.5 0 0 1 7 0 v8 h3.5 v-8 a3.5 3.5 0 0 1 7 0 V28 c0 11 -6 17 -14 17 s-14 -6 -14 -17 z" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></path>
+<rect x="43.5" y="40" width="9" height="46" rx="4.5" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></rect>
+<path d="M34 12 a3.5 3.5 0 0 1 7 0 v8 h3.5 v-8 a3.5 3.5 0 0 1 7 0 v8 h3.5 v-8 a3.5 3.5 0 0 1 7 0 V28 c0 11 -6 17 -14 17 s-14 -6 -14 -17 z" fill="#ff5a47"></path>
+<rect x="43.5" y="40" width="9" height="46" rx="4.5" fill="#ff5a47"></rect>
+<path d="M40 30 q1 6 5 8" fill="none" stroke="#ff9a8c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+</svg>

@@ -1,0 +1,106 @@
+---
+import '../styles/tokens.css';
+import '../styles/bundle.css';
+import '../styles/site.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const DEFAULT_DESCRIPTION =
+  'Utensils is a group of engineers who build and scale products by day and ship open source developer tools the rest of the time.';
+
+const {
+  title,
+  description = DEFAULT_DESCRIPTION,
+  image = '/logo.png',
+  type = 'website',
+  current,
+  // A folder under public/ holding a page's own favicon set.
+  faviconDir,
+} = Astro.props;
+
+const fullTitle = title ? `${title} | Utensils` : 'Utensils';
+// With build.format 'file' the build-time pathname ends in .html; the
+// public URLs do not.
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '') || '/';
+const canonical = new URL(path, Astro.site);
+const imageUrl = new URL(image, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Set the theme before first paint: the saved choice, else the system
+      // setting. Dark is the default.
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Utensils" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    {
+      faviconDir ? (
+        <>
+          <link rel="apple-touch-icon" sizes="180x180" href={`${faviconDir}/apple-touch-icon.png`} />
+          <link rel="icon" type="image/png" sizes="32x32" href={`${faviconDir}/favicon-32x32.png`} />
+          <link rel="icon" type="image/png" sizes="16x16" href={`${faviconDir}/favicon-16x16.png`} />
+          <link rel="shortcut icon" href={`${faviconDir}/favicon.ico`} />
+        </>
+      ) : (
+        <>
+          <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+          <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+          <link rel="shortcut icon" href="/favicon/favicon.ico" />
+          <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+          <link rel="manifest" href="/favicon/site.webmanifest" />
+        </>
+      )
+    }
+    {/* Filled in from the --surface token by the theme script in Nav. */}
+    <meta name="theme-color" content="" />
+
+    <link
+      rel="preload"
+      href="/fonts/BricolageGrotesque-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/InstrumentSans-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+  <body>
+    <Nav current={current} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

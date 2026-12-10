@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 112 112" role="img" aria-label="ladle sticker"><title>ladle sticker</title>
+<g transform="rotate(16 48 48)">
+<path d="M30 60 h36 a18 18 0 0 1 -36 0 z" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></path>
+<rect x="45" y="14" width="6" height="50" rx="3" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></rect>
+<path d="M33 62 h30 a15 15 0 0 1 -30 0 z" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></path>
+<rect x="42.5" y="4" width="11" height="28" rx="5.5" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></rect>
+<path d="M30 60 h36 a18 18 0 0 1 -36 0 z" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></path>
+<rect x="45" y="14" width="6" height="50" rx="3" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></rect>
+<path d="M30 60 h36 a18 18 0 0 1 -36 0 z" fill="#f6ecdb"></path>
+<rect x="45" y="14" width="6" height="50" rx="3" fill="#f6ecdb"></rect>
+<path d="M33 62 h30 a15 15 0 0 1 -30 0 z" fill="#ff5a47"></path>
+<rect x="42.5" y="4" width="11" height="28" rx="5.5" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></rect>
+<rect x="42.5" y="4" width="11" height="28" rx="5.5" fill="#86adff"></rect>
+</g>
+</svg>

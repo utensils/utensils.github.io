@@ -1,0 +1,64 @@
+---
+import { existsSync } from 'node:fs';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import { formatDate, getArticles } from '../../lib/articles.js';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article, index) => ({
+    params: { slug: article.id },
+    // Articles are sorted newest first.
+    props: { article, newer: articles[index - 1], older: articles[index + 1] },
+  }));
+}
+
+const { article, newer, older } = Astro.props;
+const { title, excerpt, date, authors, tags } = article.data;
+const { Content, headings } = await render(article);
+
+const shareImage = `/images/articles/${article.id}/social-share.jpg`;
+const image = existsSync(`public${shareImage}`) ? shareImage : undefined;
+
+const neighbours = [
+  { label: 'Newer', article: newer },
+  { label: 'Older', article: older },
+].filter((entry) => entry.article);
+---
+
+<Base title={title} description={excerpt} image={image} type="article" current="articles">
+  <ArticleLayout
+    title={title}
+    excerpt={excerpt}
+    tags={tags}
+    authors={authors}
+    date={date}
+    back={{ href: '/articles', label: 'All articles' }}
+    headings={headings}
+  >
+    <Content />
+  </ArticleLayout>
+
+  {
+    neighbours.length > 0 && (
+      <section class="wrap" style="padding-bottom: 96px">
+        <h2 class="t-h2" style="margin-bottom: 24px">
+          Keep reading
+        </h2>
+        <div class="card-grid">
+          {neighbours.map(({ label, article: other }) => (
+            <a class="ut-card" href={`/articles/${other.id}`}>
+              <span class="t-meta">
+                {label} · {formatDate(other.data.date)}
+              </span>
+              <h3 class="ut-card__title">{other.data.title}</h3>
+              <p class="ut-card__body">{other.data.excerpt}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+</Base>
+

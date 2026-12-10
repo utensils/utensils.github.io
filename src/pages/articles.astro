@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import Filter from '../components/Filter.astro';
+import TopicTags from '../components/TopicTags.astro';
+import { authorNames, formatDate, getArticles } from '../lib/articles.js';
+
+const articles = await getArticles();
+const [newest, ...rest] = articles;
+
+// Offer the topics that lead to more than one article, most used first.
+const counts = new Map();
+for (const article of articles) {
+  for (const tag of article.data.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+}
+const topics = [...counts]
+  .filter(([, count]) => count > 1)
+  .sort((a, b) => b[1] - a[1])
+  .map(([value]) => ({ value }));
+
+const years = new Map();
+for (const article of rest) {
+  const year = article.data.date.getUTCFullYear();
+  years.set(year, [...(years.get(year) ?? []), article]);
+}
+---
+
+<Base
+  title="Articles"
+  description="Words and wisdom: what we learned, what we broke, and what we would do again, written down so you can skip the hard part."
+  current="articles"
+>
+  <section class="wrap" style="padding-top: 72px; padding-bottom: 56px">
+    <div class="ut-definition">
+      <h1 class="ut-definition__word">Articles</h1>
+      <p class="ut-definition__say">
+        words and wisdom <span class="ut-definition__pos">noun, plural</span>
+      </p>
+      <ol class="ut-definition__list">
+        <li>
+          a piece of writing included with others in a newspaper, magazine, or other publication.
+        </li>
+        <li class="is-ours">
+          what we learned, what we broke, and what we would do again, written down so you can skip
+          the hard part.
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom: 96px">
+    <Filter label="Browse by topic" allLabel={`All ${articles.length}`} options={topics} />
+
+    {
+      newest && (
+        <a
+          class="ut-card ut-card--featured"
+          data-flag="Fresh out of the oven"
+          data-filter-item={newest.data.tags.join('|')}
+          href={`/articles/${newest.id}`}
+          style="padding: clamp(24px, 4vw, 40px); gap: 16px"
+        >
+          <span class="t-meta">
+            {formatDate(newest.data.date)} · {authorNames(newest)}
+          </span>
+          <h2 class="t-h1" style="max-width: 760px">
+            {newest.data.title}
+          </h2>
+          <p class="t-lead" style="max-width: 680px">
+            {newest.data.excerpt}
+          </p>
+          <div class="ut-card__meta">
+            <TopicTags tags={newest.data.tags} />
+          </div>
+        </a>
+      )
+    }
+
+    {
+      [...years].map(([year, list]) => (
+        <div data-filter-section>
+          <div class="year-heading">
+            <h2 class="t-h2">{year}</h2>
+            <span class="t-meta">
+              {list.length} {list.length === 1 ? 'article' : 'articles'}
+            </span>
+          </div>
+          {list.map((article) => (
+            <a
+              class="article-row"
+              data-filter-item={article.data.tags.join('|')}
+              href={`/articles/${article.id}`}
+            >
+              <div class="article-row__meta t-meta">
+                <span>{formatDate(article.data.date)}</span>
+                <br />
+                <span>{authorNames(article)}</span>
+              </div>
+              <div class="article-row__main">
+                <h3 class="t-h3">{article.data.title}</h3>
+                <p class="t-body">{article.data.excerpt}</p>
+                <div class="tag-row">
+                  <TopicTags tags={article.data.tags} />
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      ))
+    }
+  </section>
+</Base>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 112 112" role="img" aria-label="whisk sticker"><title>whisk sticker</title>
+<g transform="rotate(20 48 48)">
+<ellipse cx="48" cy="28" rx="15" ry="22" fill="none" stroke="#f6ecdb" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></ellipse>
+<ellipse cx="48" cy="28" rx="7" ry="22" fill="none" stroke="#f6ecdb" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></ellipse>
+<path d="M48 6 V50" fill="none" stroke="#f6ecdb" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="42.5" y="48" width="11" height="38" rx="5.5" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></rect>
+<ellipse cx="48" cy="28" rx="15" ry="22" fill="none" stroke="#1b1714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></ellipse>
+<ellipse cx="48" cy="28" rx="7" ry="22" fill="none" stroke="#1b1714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></ellipse>
+<path d="M48 6 V50" fill="none" stroke="#1b1714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="42.5" y="48" width="11" height="38" rx="5.5" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></rect>
+<rect x="42.5" y="48" width="11" height="38" rx="5.5" fill="#ff5a47"></rect>
+</g>
+</svg>

@@ -1,0 +1,44 @@
+---
+// A row of tag buttons that filters elements on the same page.
+// Items carry data-filter-item="A|B"; a [data-filter-section] wrapper is
+// hidden when none of its items match. Without JavaScript everything shows.
+const { label, allLabel, options } = Astro.props;
+---
+
+<div class="filter" data-filter role="group" aria-label={label}>
+  <span class="t-meta">{label}</span>
+  <button class="ut-tag" type="button" data-filter-value="" aria-pressed="true">{allLabel}</button>
+  {
+    options.map((option) => (
+      <button class="ut-tag" type="button" data-filter-value={option.value} aria-pressed="false">
+        {option.color && <span class="ut-tag__dot" style={`color: var(--${option.color})`} />}
+        {option.value}
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  for (const bar of document.querySelectorAll('[data-filter]')) {
+    const buttons = [...bar.querySelectorAll<HTMLButtonElement>('button[data-filter-value]')];
+    const items = [...document.querySelectorAll<HTMLElement>('[data-filter-item]')];
+    const sections = [...document.querySelectorAll<HTMLElement>('[data-filter-section]')];
+
+    const apply = (value: string) => {
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.filterValue === value));
+      }
+      for (const item of items) {
+        const values = (item.dataset.filterItem ?? '').split('|');
+        item.hidden = value !== '' && !values.includes(value);
+      }
+      for (const section of sections) {
+        section.hidden = !section.querySelector('[data-filter-item]:not([hidden])');
+      }
+    };
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => apply(button.dataset.filterValue ?? ''));
+    }
+  }
+</script>

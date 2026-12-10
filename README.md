@@ -4,11 +4,11 @@ The home of [Utensils.io](https://utensils.io).
 
 ## Project Overview
 
-This is a [Next.js](https://nextjs.org/) project that generates a static website for Utensils.io. The site uses TailwindCSS for styling to create a modern, responsive design.
+This is an [Astro](https://astro.build/) project that generates the static website for Utensils. Styling comes from the Utensils design system: tokens in `design/tokens.json` and the `ut-` component classes in `src/styles/bundle.css`.
 
 ## Development Requirements
 
-- Node.js version 22
+- Node.js 22.23.4 or newer
 - Yarn package manager (version 1.22.22+ recommended)
 
 ## Getting Started
@@ -22,7 +22,7 @@ This is a [Next.js](https://nextjs.org/) project that generates a static website
    ```shell
    yarn dev
    ```
-4. Open [http://localhost:3000](http://localhost:3000) in your browser to see the result
+4. Open [http://localhost:4321](http://localhost:4321) in your browser to see the result
 
 ### Nix Development Environment (Optional)
 
@@ -35,27 +35,39 @@ nix develop
 This will set up a shell with all the required dependencies and provide convenient commands:
 - `dev` - Start the development server
 - `build` - Build the site for production
-- `start` - Start the production server
+- `start` - Preview the built site from `./out`
 - `install-deps` - Install dependencies
 - `preview-test` - Start the development server and create a localtunnel for testing link previews
 
 ## Available Scripts
 
 - `yarn dev` - Starts the development server
-- `yarn build` - Builds the application for production
-- `yarn start` - Serves the static output directory using the 'serve' package
-- `yarn export` - Alias for `yarn build` (builds the static site)
+- `yarn build` - Builds the static site into `./out`
+- `yarn start` - Previews the built site from `./out`
+- `yarn tokens` - Regenerates `src/styles/tokens.css` from `design/tokens.json` (also runs before `dev` and `build`)
 - `yarn lint` - Runs ESLint to check code quality
 - `yarn lint:fix` - Runs ESLint with auto-fix to fix code style issues
 
 ## Project Structure
 
 - `_articles/` - Markdown files for blog articles
-- `components/` - React components
-- `lib/` - Utility functions and constants
-- `pages/` - Next.js pages
-- `public/` - Static assets
-- `styles/` - CSS styles
+- `_pages/` - Markdown files for standalone pages such as `/mcp-nixos`
+- `design/tokens.json` - Design tokens, the source for `src/styles/tokens.css`
+- `scripts/build-tokens.mjs` - Generates the CSS custom properties from the tokens
+- `scripts/build-icons.mjs` - Generates the favicon set and `public/logo.png` from the marks in `public/logos` (`yarn icons`)
+- `docs/BRAND.md` - The brand book: voice, color, type, shape, motion, stickers and logo use
+- `src/pages/` - Astro pages (home, articles, tools, 404)
+- `src/layouts/`, `src/components/` - Shared layout, nav, footer, cards and filters
+- `src/data/tools.js` - The tools shown on the home and tools pages, with star counts
+- `src/lib/` - Article helpers and the markdown plugins
+- `src/styles/` - `tokens.css` (generated), `bundle.css` (design system components), `site.css` (layout and article typography)
+- `public/` - Static assets: fonts, logos, stickers, images
+
+## Design System
+
+The brand book is in [docs/BRAND.md](docs/BRAND.md); read it before changing how anything looks or reads. Dark is the default theme. The switch in the nav sets `data-theme` on `<html>`; it follows the system setting on a first visit and remembers the choice in `localStorage`. Do not edit `src/styles/tokens.css` by hand: change `design/tokens.json` and run `yarn tokens`. Stickers and logos in `public/stickers` and `public/logos` are loaded with `<img>` and are never inlined or recolored.
+
+Fenced code blocks in markdown render as the design system's Terminal component, and a leading `# Title` in a markdown file is dropped because the layout prints the title from frontmatter.
 
 ## Adding Content
 
@@ -124,13 +136,13 @@ To test how your articles will appear when shared on social media:
 
 ## Deployment
 
-The site is automatically deployed to GitHub Pages when changes are pushed to the main branch. The deployment process is handled by a GitHub Actions workflow defined in `.github/workflows/deploy.yml`.
+The site is automatically deployed to GitHub Pages when changes are pushed to the main branch. The deployment process is handled by a GitHub Actions workflow defined in `.github/workflows/ci.yml`.
 
 The workflow:
 1. Checks out the code
 2. Sets up Node.js
 3. Installs dependencies with Yarn
-4. Builds and exports the static site
+4. Builds the static site into `./out`
 5. Copies the CNAME file to the output directory
 6. Deploys to GitHub Pages
 
@@ -162,9 +174,8 @@ yarn lint:fix
 
 ## Technologies
 
-- [Next.js](https://nextjs.org/) - React framework
-- [TailwindCSS](https://tailwindcss.com/) - Utility-first CSS framework
-- [Remark](https://github.com/remarkjs/remark) - Markdown processor
+- [Astro](https://astro.build/) - Static site framework
+- [Remark](https://github.com/remarkjs/remark) - Markdown processor, with [Shiki](https://shiki.style/) for syntax highlighting
 - [ESLint](https://eslint.org/) - JavaScript linter
 - [Prettier](https://prettier.io/) - Code formatter
 

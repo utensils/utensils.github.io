@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 112 112" role="img" aria-label="fork sticker"><title>fork sticker</title>
+<g transform="rotate(14 48 48)">
+<path d="M35 10 a3 3 0 0 1 6 0 v14 h4 v-14 a3 3 0 0 1 6 0 v14 h4 v-14 a3 3 0 0 1 6 0 v22 a10 10 0 0 1 -10 10 h-6 a10 10 0 0 1 -10 -10 z" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></path>
+<rect x="45" y="36" width="6" height="24" rx="3" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></rect>
+<rect x="42.5" y="52" width="11" height="34" rx="5.5" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></rect>
+<path d="M35 10 a3 3 0 0 1 6 0 v14 h4 v-14 a3 3 0 0 1 6 0 v14 h4 v-14 a3 3 0 0 1 6 0 v22 a10 10 0 0 1 -10 10 h-6 a10 10 0 0 1 -10 -10 z" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></path>
+<rect x="45" y="36" width="6" height="24" rx="3" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></rect>
+<path d="M35 10 a3 3 0 0 1 6 0 v14 h4 v-14 a3 3 0 0 1 6 0 v14 h4 v-14 a3 3 0 0 1 6 0 v22 a10 10 0 0 1 -10 10 h-6 a10 10 0 0 1 -10 -10 z" fill="#f6ecdb"></path>
+<rect x="45" y="36" width="6" height="24" rx="3" fill="#f6ecdb"></rect>
+<rect x="42.5" y="52" width="11" height="34" rx="5.5" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></rect>
+<rect x="42.5" y="52" width="11" height="34" rx="5.5" fill="#f7bd45"></rect>
+</g>
+</svg>

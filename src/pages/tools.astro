@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Filter from '../components/Filter.astro';
+import ToolCard from '../components/ToolCard.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import { featured, languageColor, more, repoUrl, totalRepos } from '../data/tools.js';
+
+const listed = [...featured, ...more];
+const languages = [...new Set(listed.map((tool) => tool.language).filter(Boolean))].map(
+  (value) => ({ value, color: languageColor[value] })
+);
+---
+
+<Base
+  title="Tools"
+  description="What's in the drawer: open source software that does one job well and gets out of your way, built by engineers between shifts."
+  current="tools"
+>
+  <section class="wrap" style="padding-top: 72px; padding-bottom: 56px">
+    <div class="ut-definition">
+      <h1 class="ut-definition__word">Tools</h1>
+      <p class="ut-definition__say">
+        what's in the drawer <span class="ut-definition__pos">noun, plural</span>
+      </p>
+      <ol class="ut-definition__list">
+        <li>
+          a device or implement, especially one held in the hand, used to carry out a particular
+          function.
+        </li>
+        <li class="is-ours">
+          open source software that does one job well and gets out of your way, built by engineers
+          between shifts.
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <Filter label="Filter by language" allLabel={`All ${listed.length}`} options={languages} />
+  </div>
+
+  <section class="wrap" style="padding-bottom: 72px" data-filter-section>
+    <h2 class="t-h2" style="margin-bottom: 8px">The sharp ones</h2>
+    <p class="t-body" style="margin: 0 0 32px">Pinned on GitHub and used the most.</p>
+    <div class="card-grid">
+      {featured.map((tool) => <ToolCard tool={tool} />)}
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom: 48px" data-filter-section>
+    <h2 class="t-h2" style="margin-bottom: 8px">Also in the drawer</h2>
+    <p class="t-body" style="margin: 0 0 24px">Newer, smaller or stranger. All open source.</p>
+    <div class="tool-list">
+      {
+        more.map((tool) => (
+          <a class="tool-row" data-filter-item={tool.language ?? ''} href={repoUrl(tool.name)}>
+            <h3 class="t-h4">{tool.name}</h3>
+            <p class="t-small">{tool.description}</p>
+            <div class="tag-row">
+              <ToolMeta tool={tool} />
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom: 96px">
+    <div class="panel more">
+      <img src="/stickers/spatula.svg" alt="" width="72" height="72" />
+      <p class="t-h3" style="flex: 1 1 320px">
+        That's {listed.length} of {totalRepos}. The rest are on GitHub.
+      </p>
+      <a class="ut-btn" href="https://github.com/utensils">See all {totalRepos} repos</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    padding: 32px 40px;
+    box-shadow: var(--shadow-pop);
+  }
+  @media (max-width: 640px) {
+    .more {
+      padding: 24px;
+    }
+  }
+</style>

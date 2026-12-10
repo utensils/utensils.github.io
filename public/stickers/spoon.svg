@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 112 112" role="img" aria-label="spoon sticker"><title>spoon sticker</title>
+<g transform="rotate(-18 48 48)">
+<ellipse cx="48" cy="25" rx="13" ry="18" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></ellipse>
+<rect x="45" y="38" width="6" height="22" rx="3" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></rect>
+<rect x="42.5" y="52" width="11" height="34" rx="5.5" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></rect>
+<ellipse cx="48" cy="25" rx="13" ry="18" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></ellipse>
+<rect x="45" y="38" width="6" height="22" rx="3" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></rect>
+<ellipse cx="48" cy="25" rx="13" ry="18" fill="#f6ecdb"></ellipse>
+<rect x="45" y="38" width="6" height="22" rx="3" fill="#f6ecdb"></rect>
+<path d="M41 21 q1 -7 6 -9" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="42.5" y="52" width="11" height="34" rx="5.5" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></rect>
+<rect x="42.5" y="52" width="11" height="34" rx="5.5" fill="#6fdcae"></rect>
+</g>
+</svg>

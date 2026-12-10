@@ -1,0 +1,181 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolCard from '../components/ToolCard.astro';
+import TopicTags from '../components/TopicTags.astro';
+import { featured, totalRepos } from '../data/tools.js';
+import { authorNames, formatDate, getArticles } from '../lib/articles.js';
+
+const latest = (await getArticles()).slice(0, 3);
+---
+
+<Base>
+  <section
+    class="wrap"
+    style="padding-top: 80px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center"
+  >
+    <div class="ut-definition" style="flex: 999 1 520px; min-width: 0">
+      <h1 class="ut-definition__word">Utensils</h1>
+      <p class="ut-definition__say">
+        yo͞oˈtensəls <span class="ut-definition__pos">noun, plural</span>
+      </p>
+      <ol class="ut-definition__list">
+        <li>an implement, container, or other article, especially for household use.</li>
+        <li class="is-ours">
+          a product or experienced individual that delivers results, especially for engineering and
+          systems work.
+        </li>
+      </ol>
+      <div class="button-row" style="margin-top: 40px">
+        <a class="ut-btn" href="#tools">
+          <img src="/stickers/spork.svg" alt="" width="30" height="30" />Open the drawer
+        </a>
+        <a class="ut-btn ut-btn--secondary" href="#articles">Read the articles</a>
+      </div>
+    </div>
+    <div class="panel drawer" aria-hidden="true">
+      <div class="drawer__slot"><img src="/stickers/spoon.svg" alt="" width="104" height="104" /></div>
+      <div class="drawer__slot"><img src="/stickers/fork.svg" alt="" width="104" height="104" /></div>
+      <div class="drawer__slot"><img src="/stickers/knife.svg" alt="" width="104" height="104" /></div>
+      <div class="drawer__slot drawer__slot--tray">
+        <img src="/stickers/spork.svg" alt="" width="104" height="104" style="transform: rotate(52deg)" />
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" class="wrap" style="padding-bottom: 96px">
+    <h2 class="t-h1">What's in the drawer</h2>
+    <p class="t-lead" style="margin: 12px 0 48px; max-width: 640px">
+      Open source developer tools, built by engineers between shifts. {totalRepos} repositories and
+      counting. These are the sharp ones.
+    </p>
+    <div class="card-grid">
+      {featured.map((tool) => <ToolCard tool={tool} />)}
+    </div>
+    <div style="margin-top: 32px">
+      <a class="ut-btn ut-btn--ghost" href="/tools">Browse every tool</a>
+    </div>
+  </section>
+
+  <section
+    style="background: var(--surface-sunken); border-top: var(--stroke-chunky) solid var(--line); border-bottom: var(--stroke-chunky) solid var(--line)"
+  >
+    <div
+      class="wrap"
+      style="padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center"
+    >
+      <div style="flex: 1 1 360px; min-width: 0">
+        <span class="ut-tag ut-tag--solid" style="transform: rotate(-2deg)">Fresh</span>
+        <h2 class="t-h1" style="margin: 16px 0 12px">Grab one and go</h2>
+        <p class="t-lead" style="margin: 0 0 24px">
+          Claudette and friends live in our Homebrew tap. One tap, then install whatever you need.
+        </p>
+        <a class="ut-btn ut-btn--mustard" href="https://github.com/utensils/homebrew-tap">
+          Visit the tap
+        </a>
+      </div>
+      <div class="ut-terminal" style="flex: 1 1 440px; min-width: 0">
+        <div class="ut-terminal__bar">
+          <span class="ut-terminal__dot"></span><span class="ut-terminal__dot"></span><span
+            class="ut-terminal__dot"></span><span class="ut-terminal__title">~/kitchen</span>
+        </div>
+        <pre
+          class="ut-terminal__body"><span class="ut-terminal__prompt">$ </span>brew tap utensils/tap
+<span class="ut-terminal__out">==> Tapping utensils/tap</span>
+<span class="ut-terminal__prompt">$ </span>brew install <span class="ut-terminal__flag">--cask</span> claudette
+<span class="ut-terminal__ok">✓ served hot</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="articles" class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+    <h2 class="t-h1">Words and wisdom</h2>
+    <p class="t-lead" style="margin: 12px 0 48px; max-width: 640px">
+      Notes from the kitchen: what we learned, what we broke, and what we would do again.
+    </p>
+    <div class="card-grid">
+      {
+        latest.map((article) => (
+          <a class="ut-card" href={`/articles/${article.id}`}>
+            <div class="ut-card__meta">
+              <span class="t-meta">
+                {formatDate(article.data.date)} · {authorNames(article)}
+              </span>
+            </div>
+            <h3 class="ut-card__title">{article.data.title}</h3>
+            <p class="ut-card__body">{article.data.excerpt}</p>
+            <div class="ut-card__meta">
+              <TopicTags tags={article.data.tags} max={3} />
+            </div>
+          </a>
+        ))
+      }
+    </div>
+    <div style="margin-top: 32px">
+      <a class="ut-btn ut-btn--ghost" href="/articles">Read all articles</a>
+    </div>
+  </section>
+
+  <section id="about" class="wrap" style="padding-bottom: 96px">
+    <div class="panel about">
+      <img src="/stickers/chef-hat.svg" alt="" width="144" height="144" style="flex: none" />
+      <div style="flex: 1 1 420px; min-width: 0">
+        <h2 class="t-h2" style="margin: 0 0 12px">Who's cooking</h2>
+        <p class="t-lead" style="margin: 0 0 24px; max-width: 620px">
+          Utensils is a dedicated group of engineers who, when not building and scaling products,
+          build open source developer experience tools and more. Serious tools. Silly drawer.
+        </p>
+        <div class="button-row">
+          <a class="ut-btn ut-btn--mustard" href="https://github.com/utensils">Star us on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .drawer {
+    flex: 1 1 360px;
+    max-width: 440px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow-pop-lg);
+    transform: rotate(2deg);
+  }
+  .drawer__slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    background: var(--surface-sunken);
+    border-radius: var(--radius-lg);
+  }
+  .drawer__slot--tray {
+    grid-column: 1 / -1;
+    height: 112px;
+  }
+  .drawer img {
+    width: min(104px, 100%);
+    height: auto;
+  }
+  .about {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: center;
+    padding: 48px;
+    box-shadow: var(--shadow-pop-lg);
+  }
+  @media (max-width: 640px) {
+    .about {
+      padding: 32px 24px;
+    }
+    .drawer__slot {
+      height: 150px;
+    }
+    .drawer__slot--tray {
+      height: 104px;
+    }
+  }
+</style>
