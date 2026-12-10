@@ -85,8 +85,8 @@ typings/
 .cache
 .parcel-cache
 
-# Next.js build output
-.next
+# Astro generated types and cache
+.astro/
 
 # Nuxt.js build / generate output
 .nuxt

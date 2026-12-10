@@ -49,7 +49,7 @@
               }
               {
                 name = "start";
-                help = "Start the production server";
+                help = "Preview the built site from ./out";
                 command = "yarn start";
               }
               {
@@ -92,12 +92,12 @@
                   sleep 5
                   
                   # Check which port the server is using
-                  PORT=3000
-                  if ! lsof -i :3000 | grep -q "LISTEN"; then
-                    if lsof -i :3001 | grep -q "LISTEN"; then
-                      PORT=3001
-                    elif lsof -i :3002 | grep -q "LISTEN"; then
-                      PORT=3002
+                  PORT=4321
+                  if ! lsof -i :4321 | grep -q "LISTEN"; then
+                    if lsof -i :4322 | grep -q "LISTEN"; then
+                      PORT=4322
+                    elif lsof -i :4323 | grep -q "LISTEN"; then
+                      PORT=4323
                     fi
                   fi
                   

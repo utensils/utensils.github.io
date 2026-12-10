@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 112 112" role="img" aria-label="chef hat sticker"><title>chef hat sticker</title>
+<g transform="rotate(-8 48 48)">
+<circle cx="30" cy="36" r="16" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></circle>
+<circle cx="48" cy="26" r="19" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></circle>
+<circle cx="66" cy="36" r="16" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></circle>
+<rect x="28" y="40" width="40" height="30" rx="4" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></rect>
+<rect x="26" y="62" width="44" height="20" rx="6" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></rect>
+<circle cx="30" cy="36" r="16" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></circle>
+<circle cx="48" cy="26" r="19" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></circle>
+<circle cx="66" cy="36" r="16" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></circle>
+<rect x="28" y="40" width="40" height="30" rx="4" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></rect>
+<circle cx="30" cy="36" r="16" fill="#f6ecdb"></circle>
+<circle cx="48" cy="26" r="19" fill="#f6ecdb"></circle>
+<circle cx="66" cy="36" r="16" fill="#f6ecdb"></circle>
+<rect x="28" y="40" width="40" height="30" rx="4" fill="#f6ecdb"></rect>
+<rect x="26" y="62" width="44" height="20" rx="6" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></rect>
+<rect x="26" y="62" width="44" height="20" rx="6" fill="#ff5a47"></rect>
+<path d="M40 46 v8" fill="none" stroke="#1b1714" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M56 46 v8" fill="none" stroke="#1b1714" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+</svg>

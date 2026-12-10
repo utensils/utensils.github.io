@@ -1,0 +1,18 @@
+---
+import ToolMeta from './ToolMeta.astro';
+import { repoUrl } from '../data/tools.js';
+
+const { tool } = Astro.props;
+---
+
+<a
+  class:list={['ut-card', tool.flag && 'ut-card--featured']}
+  data-flag={tool.flag}
+  data-filter-item={tool.language ?? ''}
+  href={repoUrl(tool.name)}
+>
+  <img class="ut-card__sticker" src={`/stickers/${tool.sticker}.svg`} alt="" width="56" height="56" />
+  <h3 class="ut-card__title">{tool.name}</h3>
+  <p class="ut-card__body">{tool.description}</p>
+  <div class="ut-card__meta"><ToolMeta tool={tool} /></div>
+</a>

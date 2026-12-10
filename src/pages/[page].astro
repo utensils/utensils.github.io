@@ -1,0 +1,36 @@
+---
+// Standalone markdown pages from _pages/, such as /mcp-nixos.
+import { existsSync } from 'node:fs';
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { page: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { title, description, excerpt, ogImage } = page.data;
+const { Content } = await render(page);
+
+// A page may ship its own favicon set in public/images/pages/<slug>/favicon.
+const faviconDir = `/images/pages/${page.id}/favicon`;
+---
+
+<Base
+  title={title}
+  description={description ?? excerpt}
+  image={ogImage}
+  type="article"
+  faviconDir={existsSync(`public${faviconDir}`) ? faviconDir : undefined}
+>
+  <article class="wrap" style="padding-top: 72px; padding-bottom: 96px">
+    <header style="margin-bottom: 56px; max-width: 860px">
+      <h1 class="t-display">{title}</h1>
+      {excerpt && <p class="t-lead" style="margin-top: 20px">{excerpt}</p>}
+    </header>
+    <div class="prose" style="max-width: 720px">
+      <Content />
+    </div>
+  </article>
+</Base>

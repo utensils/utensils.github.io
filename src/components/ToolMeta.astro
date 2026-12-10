@@ -1,0 +1,16 @@
+---
+import { languageColor } from '../data/tools.js';
+
+const { tool } = Astro.props;
+const color = languageColor[tool.language];
+---
+
+{
+  tool.language && (
+    <span class="ut-tag">
+      <span class="ut-tag__dot" style={color ? `color: var(--${color})` : undefined} />
+      {tool.language}
+    </span>
+  )
+}
+{tool.stars && <span class="ut-tag">★ {tool.stars}</span>}

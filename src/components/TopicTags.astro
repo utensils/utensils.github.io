@@ -1,0 +1,8 @@
+---
+import { tagTone } from '../lib/articles.js';
+
+const { tags = [], max } = Astro.props;
+const shown = max ? tags.slice(0, max) : tags;
+---
+
+{shown.map((tag, index) => <span class={`ut-tag ut-tag--${tagTone(index)}`}>{tag}</span>)}

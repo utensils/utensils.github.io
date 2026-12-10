@@ -1,46 +1,29 @@
-/** @type {import('eslint').Linter.FlatConfig[]} */
-module.exports = [
+/** @type {import('eslint').Linter.Config[]} */
+export default [
   {
     linterOptions: {
       reportUnusedDisableDirectives: true,
     },
   },
   {
-    ignores: [
-      'node_modules/**',
-      '.next/**',
-      'out/**',
-      'public/**',
-    ],
+    ignores: ['node_modules/**', '.astro/**', 'out/**', 'public/**'],
   },
   {
-    files: ['**/*.js', '**/*.jsx'],
-    // No plugins required for basic linting
-    
+    // Plain JavaScript only: config, scripts, data and markdown plugins.
+    // .astro files are checked by `astro build`.
+    files: ['**/*.js', '**/*.mjs'],
     languageOptions: {
-      ecmaVersion: 2020,
+      ecmaVersion: 2022,
       sourceType: 'module',
-      parserOptions: {
-        ecmaFeatures: {
-          jsx: true,
-        },
-      },
       globals: {
-        React: 'readonly',
+        console: 'readonly',
         process: 'readonly',
-      },
-    },
-    settings: {
-      react: {
-        version: 'detect',
+        URL: 'readonly',
+        Intl: 'readonly',
       },
     },
     rules: {
-      // Relaxed rules for a non-enforced linting setup
-      'react/prop-types': 'off',
-      'react/react-in-jsx-scope': 'off', // Not needed in Next.js
-      'no-unused-vars': 'warn', // Warning instead of error
-      'no-console': 'warn',
+      'no-unused-vars': 'warn',
       'no-debugger': 'warn',
     },
   },

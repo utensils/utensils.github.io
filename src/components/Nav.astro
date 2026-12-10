@@ -1,0 +1,31 @@
+---
+const { current } = Astro.props;
+
+const links = [
+  { id: 'tools', label: 'Tools', href: '/tools' },
+  { id: 'articles', label: 'Articles', href: '/articles' },
+  { id: 'about', label: 'About', href: '/#about' },
+];
+---
+
+<header class="wrap">
+  <nav class="ut-nav" aria-label="Main">
+    <a class="ut-nav__brand" href="/">
+      <img src="/logos/mark-drawer.svg" alt="" width="40" height="40" />Utensils
+    </a>
+    <div class="ut-nav__links">
+      {
+        links.map((link) => (
+          <a
+            class="ut-nav__link"
+            href={link.href}
+            aria-current={current === link.id ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a class="ut-btn ut-btn--sm ut-btn--secondary" href="https://github.com/utensils">GitHub</a>
+    </div>
+  </nav>
+</header>

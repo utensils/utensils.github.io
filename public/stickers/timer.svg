@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 112 112" role="img" aria-label="timer sticker"><title>timer sticker</title>
+<g transform="rotate(0 48 48)">
+<rect x="41" y="9" width="14" height="12" rx="4" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></rect>
+<rect x="20" y="74" width="14" height="14" rx="6" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></rect>
+<rect x="62" y="74" width="14" height="14" rx="6" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></rect>
+<circle cx="48" cy="52" r="31" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></circle>
+<circle cx="48" cy="52" r="21" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></circle>
+<circle cx="48" cy="52" r="3" fill="#f6ecdb" stroke="#f6ecdb" stroke-width="18" stroke-linejoin="round"></circle>
+<rect x="41" y="9" width="14" height="12" rx="4" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></rect>
+<rect x="41" y="9" width="14" height="12" rx="4" fill="#ff5a47"></rect>
+<rect x="20" y="74" width="14" height="14" rx="6" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></rect>
+<rect x="62" y="74" width="14" height="14" rx="6" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></rect>
+<rect x="20" y="74" width="14" height="14" rx="6" fill="#ff5a47"></rect>
+<rect x="62" y="74" width="14" height="14" rx="6" fill="#ff5a47"></rect>
+<circle cx="48" cy="52" r="31" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></circle>
+<circle cx="48" cy="52" r="31" fill="#f7bd45"></circle>
+<circle cx="48" cy="52" r="21" fill="#1b1714" stroke="#1b1714" stroke-width="8" stroke-linejoin="round"></circle>
+<circle cx="48" cy="52" r="21" fill="#f6ecdb"></circle>
+<path d="M48 52 V38" fill="none" stroke="#1b1714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M48 52 L58 58" fill="none" stroke="#1b1714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="48" cy="52" r="3" fill="#ff5a47"></circle>
+</g>
+</svg>
