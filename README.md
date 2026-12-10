@@ -54,6 +54,8 @@ This will set up a shell with all the required dependencies and provide convenie
 - `_pages/` - Markdown files for standalone pages such as `/mcp-nixos`
 - `design/tokens.json` - Design tokens, the source for `src/styles/tokens.css`
 - `scripts/build-tokens.mjs` - Generates the CSS custom properties from the tokens
+- `scripts/build-icons.mjs` - Generates the favicon set and `public/logo.png` from the marks in `public/logos` (`yarn icons`)
+- `docs/BRAND.md` - The brand book: voice, color, type, shape, motion, stickers and logo use
 - `src/pages/` - Astro pages (home, articles, tools, 404)
 - `src/layouts/`, `src/components/` - Shared layout, nav, footer, cards and filters
 - `src/data/tools.js` - The tools shown on the home and tools pages, with star counts
@@ -63,7 +65,7 @@ This will set up a shell with all the required dependencies and provide convenie
 
 ## Design System
 
-The brand book, tokens and components live in the Utensils design system. Dark is the default theme. The switch in the nav sets `data-theme` on `<html>`; it follows the system setting on a first visit and remembers the choice in `localStorage`. Do not edit `src/styles/tokens.css` by hand: change `design/tokens.json` and run `yarn tokens`. Stickers and logos in `public/stickers` and `public/logos` are loaded with `<img>` and are never inlined or recolored.
+The brand book is in [docs/BRAND.md](docs/BRAND.md); read it before changing how anything looks or reads. Dark is the default theme. The switch in the nav sets `data-theme` on `<html>`; it follows the system setting on a first visit and remembers the choice in `localStorage`. Do not edit `src/styles/tokens.css` by hand: change `design/tokens.json` and run `yarn tokens`. Stickers and logos in `public/stickers` and `public/logos` are loaded with `<img>` and are never inlined or recolored.
 
 Fenced code blocks in markdown render as the design system's Terminal component, and a leading `# Title` in a markdown file is dropped because the layout prints the title from frontmatter.
 

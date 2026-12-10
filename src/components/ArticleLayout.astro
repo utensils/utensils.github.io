@@ -1,0 +1,176 @@
+---
+// The long-form reading layout: header, rendered markdown in the default
+// slot, and an "On this page" sidebar. Used by articles and by _pages.
+import TopicTags from './TopicTags.astro';
+import { formatDate } from '../lib/articles.js';
+
+const { title, excerpt, tags = [], authors = [], date, back, headings = [] } = Astro.props;
+
+// Contents come from the h2 headings. An article that has none falls back
+// to the highest level it does use.
+const h2s = headings.filter((heading) => heading.depth === 2);
+const topDepth = Math.min(...headings.map((heading) => heading.depth));
+const toc = h2s.length > 0 ? h2s : headings.filter((heading) => heading.depth === topDepth);
+
+// GitHub serves a user's avatar at <profile url>.png.
+const avatar = (author) => {
+  try {
+    const url = new URL(author.github);
+    return url.hostname === 'github.com' ? `${url.href.replace(/\/$/, '')}.png?size=88` : null;
+  } catch {
+    return null;
+  }
+};
+const avatars = authors.map(avatar).filter(Boolean);
+---
+
+<article class="wrap" style="padding-top: 56px; padding-bottom: 96px">
+  {
+    back && (
+      <a class="t-meta" href={back.href} style="color: var(--ink-muted); text-decoration: none">
+        ← {back.label}
+      </a>
+    )
+  }
+  <header style="margin: 24px 0 56px; max-width: 860px">
+    {
+      tags.length > 0 && (
+        <div class="tag-row" style="margin-bottom: 20px">
+          <TopicTags tags={tags} />
+        </div>
+      )
+    }
+    <h1 class="t-display">{title}</h1>
+    {excerpt && <p class="t-lead" style="margin: 20px 0 0">{excerpt}</p>}
+    {
+      authors.length > 0 && (
+        <div class="byline">
+          <div class="byline__avatars">
+            {avatars.length > 0 ? (
+              avatars.map((src) => (
+                <img class="byline__avatar" src={src} alt="" width="44" height="44" loading="lazy" />
+              ))
+            ) : (
+              <img src="/stickers/spork.svg" alt="" width="44" height="44" />
+            )}
+          </div>
+          <div style="font-size: 14px; line-height: 20px">
+            <strong style="font-weight: 600">
+              {authors.map((author, index) => (
+                <>
+                  {index > 0 && ', '}
+                  {author.github ? (
+                    <a href={author.github} style="color: inherit; text-decoration: none">
+                      {author.name}
+                    </a>
+                  ) : (
+                    author.name
+                  )}
+                </>
+              ))}
+            </strong>
+            {date && (
+              <>
+                <br />
+                <time class="t-meta" datetime={date.toISOString().slice(0, 10)}>
+                  {formatDate(date)}
+                </time>
+              </>
+            )}
+          </div>
+        </div>
+      )
+    }
+  </header>
+
+  <div class="article-layout">
+    <div class="prose article-body">
+      <slot />
+    </div>
+    {
+      toc.length > 1 && (
+        <aside class="toc" aria-labelledby="toc-title">
+          <p class="t-meta" id="toc-title" style="margin: 0 0 12px">
+            On this page
+          </p>
+          <ol>
+            {toc.map((heading) => (
+              <li>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .byline__avatars {
+    display: flex;
+    gap: var(--space-1);
+  }
+  .byline__avatar {
+    border-radius: var(--radius-pill);
+    border: var(--stroke-chunky) solid var(--outline);
+    background: var(--surface-sunken);
+  }
+  .article-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 64px;
+    align-items: flex-start;
+  }
+  .article-body {
+    flex: 999 1 560px;
+    min-width: 0;
+    max-width: 720px;
+  }
+  .toc {
+    flex: 1 1 220px;
+    max-width: 280px;
+    padding: 24px;
+    background: var(--surface-raised);
+    border: var(--stroke-chunky) solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .toc a {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+  .toc a:hover {
+    color: var(--ink);
+  }
+  @media (min-width: 1000px) {
+    .toc {
+      position: sticky;
+      top: 24px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+    }
+  }
+  /* Below the two-column width the contents list would land under the
+     article, where it is no use. */
+  @media (max-width: 999px) {
+    .toc {
+      display: none;
+    }
+  }
+</style>

@@ -2,7 +2,7 @@
 import { existsSync } from 'node:fs';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import TopicTags from '../../components/TopicTags.astro';
+import ArticleLayout from '../../components/ArticleLayout.astro';
 import { formatDate, getArticles } from '../../lib/articles.js';
 
 export async function getStaticPaths() {
@@ -18,10 +18,6 @@ const { article, newer, older } = Astro.props;
 const { title, excerpt, date, authors, tags } = article.data;
 const { Content, headings } = await render(article);
 
-// Table of contents: the top level of headings the article actually uses.
-const tocDepth = Math.min(...headings.map((heading) => heading.depth));
-const toc = headings.filter((heading) => heading.depth === tocDepth);
-
 const shareImage = `/images/articles/${article.id}/social-share.jpg`;
 const image = existsSync(`public${shareImage}`) ? shareImage : undefined;
 
@@ -32,61 +28,17 @@ const neighbours = [
 ---
 
 <Base title={title} description={excerpt} image={image} type="article" current="articles">
-  <article class="wrap" style="padding-top: 56px; padding-bottom: 96px">
-    <a class="t-meta" href="/articles" style="color: var(--ink-muted); text-decoration: none">
-      ← All articles
-    </a>
-    <header style="margin: 24px 0 56px; max-width: 860px">
-      <div class="tag-row" style="margin-bottom: 20px"><TopicTags tags={tags} /></div>
-      <h1 class="t-display">{title}</h1>
-      <p class="t-lead" style="margin: 20px 0 28px">{excerpt}</p>
-      <div style="display: flex; align-items: center; gap: 12px">
-        <img src="/stickers/spork.svg" alt="" width="44" height="44" />
-        <div style="font-size: 14px; line-height: 20px">
-          <strong style="font-weight: 600">
-            {
-              authors.map((author, index) => (
-                <>
-                  {index > 0 && ', '}
-                  {author.github ? (
-                    <a href={author.github} style="color: inherit; text-decoration: none">
-                      {author.name}
-                    </a>
-                  ) : (
-                    author.name
-                  )}
-                </>
-              ))
-            }
-          </strong>
-          <br />
-          <time class="t-meta" datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
-        </div>
-      </div>
-    </header>
-
-    <div class="article-layout">
-      <div class="prose article-body">
-        <Content />
-      </div>
-      {
-        toc.length > 1 && (
-          <aside class="toc" aria-labelledby="toc-title">
-            <p class="t-meta" id="toc-title" style="margin: 0 0 12px">
-              On this page
-            </p>
-            <ol>
-              {toc.map((heading) => (
-                <li>
-                  <a href={`#${heading.slug}`}>{heading.text}</a>
-                </li>
-              ))}
-            </ol>
-          </aside>
-        )
-      }
-    </div>
-  </article>
+  <ArticleLayout
+    title={title}
+    excerpt={excerpt}
+    tags={tags}
+    authors={authors}
+    date={date}
+    back={{ href: '/articles', label: 'All articles' }}
+    headings={headings}
+  >
+    <Content />
+  </ArticleLayout>
 
   {
     neighbours.length > 0 && (
@@ -110,56 +62,3 @@ const neighbours = [
   }
 </Base>
 
-<style>
-  .article-layout {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 64px;
-    align-items: flex-start;
-  }
-  .article-body {
-    flex: 999 1 560px;
-    min-width: 0;
-    max-width: 720px;
-  }
-  .toc {
-    flex: 1 1 220px;
-    max-width: 280px;
-    padding: 24px;
-    background: var(--surface-raised);
-    border: var(--stroke-chunky) solid var(--line);
-    border-radius: var(--radius-lg);
-  }
-  .toc ol {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .toc a {
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--ink-muted);
-    text-decoration: none;
-  }
-  .toc a:hover {
-    color: var(--ink);
-  }
-  @media (min-width: 1000px) {
-    .toc {
-      position: sticky;
-      top: 24px;
-      max-height: calc(100vh - 48px);
-      overflow-y: auto;
-    }
-  }
-  /* Below the two-column width the contents list would land under the
-     article, where it is no use. */
-  @media (max-width: 999px) {
-    .toc {
-      display: none;
-    }
-  }
-</style>

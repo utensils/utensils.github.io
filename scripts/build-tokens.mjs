@@ -1,6 +1,6 @@
 // Generates src/styles/tokens.css from design/tokens.json.
-// One --<token-name> per token. The first theme (dark) lands on :root,
-// every other theme on [data-theme="<id>"].
+// One --<token-name> per token. The first theme (dark) lands on :root and
+// [data-theme="dark"], every other theme on [data-theme="<id>"].
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,10 +36,11 @@ const fontFaces = tokens.type.fonts.map(
 );
 
 const css = [
-  `/* ${tokens.name} — generated from tokens.json */`,
+  `/* ${tokens.name} tokens, generated from design/tokens.json */`,
   '/* Do not edit. Change design/tokens.json and run `yarn tokens`. */',
   ...fontFaces,
-  `:root{${[...themed[defaultTheme], ...shared].join(';')}}`,
+  `:root,[data-theme="${defaultTheme}"]{${themed[defaultTheme].join(';')}}`,
+  `:root{${shared.join(';')}}`,
   ...otherThemes.map((id) => `[data-theme="${id}"]{${themed[id].join(';')}}`),
   '',
 ].join('\n');
